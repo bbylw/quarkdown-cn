@@ -1351,11 +1351,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-surface-800 py-12">
+    <footer class="border-t border-surface-800 py-10 md:py-12">
       <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-4 gap-8 mb-10">
-          <div>
-            <div class="flex items-center gap-2 mb-4">
+        <div
+          class="grid grid-cols-2 gap-x-6 gap-y-8 mb-8 md:grid-cols-4 md:gap-8 md:mb-10"
+        >
+          <div class="col-span-2 md:col-span-1">
+            <div class="flex items-center gap-2 mb-3 md:mb-4">
               <img
                 src="/img/ticon-light.svg"
                 alt="Quarkdown"
@@ -1366,18 +1368,18 @@
               />
               <span class="font-display font-bold text-sm">Quarkdown</span>
             </div>
-            <p class="text-xs text-surface-300 leading-relaxed">
+            <p class="text-xs text-surface-300 leading-relaxed max-w-xs">
               拥有超能力的 Markdown：从灵感到精美文档。
             </p>
           </div>
           <div>
-            <h4 class="font-display font-semibold text-sm mb-3">资源</h4>
-            <ul class="space-y-2 text-xs text-surface-300">
+            <h4 class="font-display font-semibold text-sm mb-2 md:mb-3">资源</h4>
+            <ul class="space-y-1 md:space-y-2 text-sm md:text-xs text-surface-300">
               <li>
                 <a
                   href="https://quarkdown.com/wiki"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >Wiki</a
                 >
               </li>
@@ -1385,7 +1387,7 @@
                 <a
                   href="https://quarkdown.com/docs"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >文档</a
                 >
               </li>
@@ -1393,7 +1395,7 @@
                 <a
                   href="https://quarkdown.com/wiki/quickstart"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >快速入门</a
                 >
               </li>
@@ -1401,20 +1403,20 @@
                 <a
                   href="https://quarkdown.com/wiki/cli-options"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >CLI 选项</a
                 >
               </li>
             </ul>
           </div>
           <div>
-            <h4 class="font-display font-semibold text-sm mb-3">社区</h4>
-            <ul class="space-y-2 text-xs text-surface-300">
+            <h4 class="font-display font-semibold text-sm mb-2 md:mb-3">社区</h4>
+            <ul class="space-y-1 md:space-y-2 text-sm md:text-xs text-surface-300">
               <li>
                 <a
                   href="https://github.com/iamgio/quarkdown"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >GitHub</a
                 >
               </li>
@@ -1422,7 +1424,7 @@
                 <a
                   href="https://github.com/iamgio/quarkdown/blob/main/CONTRIBUTING.md"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >贡献指南</a
                 >
               </li>
@@ -1430,20 +1432,22 @@
                 <a
                   href="https://github.com/sponsors/iamgio"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >赞助</a
                 >
               </li>
             </ul>
           </div>
-          <div>
-            <h4 class="font-display font-semibold text-sm mb-3">工具</h4>
-            <ul class="space-y-2 text-xs text-surface-300">
+          <div class="col-span-2 md:col-span-1">
+            <h4 class="font-display font-semibold text-sm mb-2 md:mb-3">工具</h4>
+            <ul
+              class="grid grid-cols-2 gap-x-6 gap-y-1 md:block md:space-y-2 text-sm md:text-xs text-surface-300"
+            >
               <li>
                 <a
                   href="https://marketplace.visualstudio.com/items?itemName=quarkdown.quarkdown-vscode"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >VS Code 扩展</a
                 >
               </li>
@@ -1451,7 +1455,7 @@
                 <a
                   href="https://plugins.jetbrains.com/plugin/33459-quarkdown"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >IntelliJ IDEA 插件</a
                 >
               </li>
@@ -1459,7 +1463,7 @@
                 <a
                   href="https://github.com/quarkdown-labs/setup-quarkdown"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >GitHub Actions</a
                 >
               </li>
@@ -1467,7 +1471,7 @@
                 <a
                   href="https://github.com/iamgio/quarkdown/releases/latest"
                   target="_blank"
-                  class="hover:text-brand-400 transition-colors"
+                  class="block py-1.5 md:py-0 hover:text-brand-400 transition-colors"
                   >下载</a
                 >
               </li>
@@ -1475,7 +1479,7 @@
           </div>
         </div>
         <div
-          class="border-t border-surface-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4"
+          class="border-t border-surface-800 pt-5 md:pt-6 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left"
         >
           <p class="text-xs text-surface-300">
             Quarkdown 采用
@@ -1487,15 +1491,26 @@
             >
             许可证
           </p>
-          <p class="text-xs text-surface-300">
-            README 汉化自
-            <a
-              href="https://github.com/iamgio/quarkdown"
-              target="_blank"
-              class="text-brand-400 hover:underline"
-              >github.com/iamgio/quarkdown</a
+          <a
+            href="#main"
+            class="inline-flex items-center gap-1.5 py-1 text-xs text-surface-300 hover:text-brand-400 transition-colors"
+            >回到顶部
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
             >
-          </p>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 10l7-7m0 0l7 7m-7-7v18"
+              />
+            </svg>
+          </a
+          >
         </div>
       </div>
     </footer>
