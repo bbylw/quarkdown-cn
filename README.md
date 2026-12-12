@@ -53,7 +53,6 @@
   - [赞助者](#赞助者)
   - [理念](#理念)
   - [许可证](#许可证)
-  - [脚注](#脚注)
 
 &nbsp;
 
@@ -447,8 +446,3 @@ Logo 参考了原始的 [Markdown 图标](https://github.com/dcurtis/markdown-ma
 
 默认情况下，Quarkdown 及其模块采用 [GNU GPLv3](https://github.com/iamgio/quarkdown/blob/main/LICENSE) 许可证，但包含自己 `LICENSE` 文件的模块除外：
 CLI（`quarkdown-cli`）和语言服务器（`quarkdown-lsp`）模块及二进制文件采用 GNU AGPLv3 许可证。
-
-## 脚注
-
----
-*README.md 汉化自 https://github.com/iamgio/quarkdown*
