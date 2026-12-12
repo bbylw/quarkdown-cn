@@ -85,9 +85,43 @@
   --border: #252b2a;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
+}
+
+/* Anchors clear the fixed navbar. */
+section[id],
+main[id] {
+  scroll-margin-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 60;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #05291f;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 1rem;
 }
 
 .gradient-mesh {
@@ -173,18 +207,22 @@ body {
   background: linear-gradient(90deg, #1aad7d, #22b8cf);
   transition: width 0.3s ease;
 }
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link[aria-current="true"]::after {
   width: 100%;
 }
 
+/* Reveal only when JavaScript runs, so the page stays readable without it. */
 .scroll-reveal {
-  opacity: 0;
-  transform: translateY(24px);
   transition:
     opacity 0.7s ease,
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.scroll-reveal.visible {
+.js .scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.js .scroll-reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -263,4 +301,26 @@ body {
 .btn-outline:hover {
   background: rgba(26, 173, 125, 0.08);
   border-color: rgba(26, 173, 125, 0.5);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

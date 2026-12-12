@@ -4,26 +4,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quarkdown — 拥有超能力的 Markdown</title>
+    <meta
+      name="description"
+      content="Quarkdown 是基于 Markdown 的现代排版系统。一份源文件可编译为印刷级书籍、学术论文、知识库、文档、幻灯片或 PDF。"
+    />
+    <link rel="canonical" href="https://quarkdown.ndjp.net/" />
+    <meta name="theme-color" content="#0c0f0e" />
+    <link rel="icon" href="/img/ticon-light.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Quarkdown 中文" />
+    <meta property="og:title" content="Quarkdown — 拥有超能力的 Markdown" />
+    <meta
+      property="og:description"
+      content="一份源文件可编译为印刷级书籍、学术论文、知识库、文档、幻灯片或 PDF。"
+    />
+    <meta property="og:url" content="https://quarkdown.ndjp.net/" />
+    <meta
+      property="og:image"
+      content="https://quarkdown.ndjp.net/img/code-chart.webp"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quarkdown — 拥有超能力的 Markdown" />
+    <meta
+      name="twitter:description"
+      content="一份源文件可编译为印刷级书籍、学术论文、知识库、文档、幻灯片或 PDF。"
+    />
+    <meta
+      name="twitter:image"
+      content="https://quarkdown.ndjp.net/img/code-chart.webp"
+    />
+    <link rel="preload" as="image" href="/img/tbanner-light.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
 
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </head>
 
   <body class="font-body antialiased overflow-x-hidden">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
     <!-- Navigation -->
-    <nav class="fixed top-0 left-0 right-0 z-50 glass" id="navbar">
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 glass"
+      id="navbar"
+      aria-label="主导航"
+    >
       <div
         class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between"
       >
         <a href="#hero" class="flex items-center gap-3 group">
           <img
-            src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/ticon-light.svg"
+            src="/img/ticon-light.svg"
             alt="Quarkdown"
+            width="32"
+            height="32"
             class="w-8 h-8 transition-transform group-hover:scale-110"
           />
           <span class="font-display font-bold text-lg tracking-tight"
@@ -65,7 +107,11 @@
         </div>
         <button
           id="mobile-menu-btn"
+          type="button"
           class="md:hidden text-surface-300 hover:text-white"
+          aria-label="打开菜单"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
         >
           <svg
             class="w-6 h-6"
@@ -118,7 +164,8 @@
       </div>
     </nav>
 
-    <!-- Hero Section -->
+    <main id="main">
+      <!-- Hero Section -->
     <section
       id="hero"
       class="relative min-h-screen flex items-center justify-center gradient-mesh noise-overlay overflow-hidden"
@@ -143,8 +190,11 @@
         <!-- Banner image -->
         <div class="mb-8 animate-fade-in">
           <img
-            src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/tbanner-light.svg"
+            src="/img/tbanner-light.svg"
             alt="Quarkdown Banner"
+            width="1200"
+            height="360"
+            fetchpriority="high"
             class="w-full max-w-2xl mx-auto"
           />
         </div>
@@ -275,8 +325,12 @@
             class="relative rounded-2xl overflow-hidden border border-surface-800 shadow-2xl shadow-brand-900/10"
           >
             <img
-              src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/paged-demo.png"
+              src="/img/paged-demo.webp"
               alt="论文演示"
+              width="1268"
+              height="715"
+              loading="lazy"
+              decoding="async"
               class="w-full"
             />
             <div
@@ -344,8 +398,12 @@
             class="relative rounded-2xl overflow-hidden border border-surface-800 mt-10"
           >
             <img
-              src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/code-chart.png"
+              src="/img/code-chart.webp"
               alt="图表代码演示"
+              width="1400"
+              height="815"
+              loading="lazy"
+              decoding="async"
               class="w-full"
             />
           </div>
@@ -619,8 +677,12 @@
             class="relative rounded-2xl overflow-hidden border border-surface-800 shadow-2xl shadow-brand-900/10"
           >
             <img
-              src="https://raw.githubusercontent.com/quarkdown-labs/quarkdown-vscode/refs/heads/project-files/live-preview.gif"
-              alt="实时预览"
+              src="/img/live-preview.webp"
+              alt="VS Code 中的实时预览"
+              width="800"
+              height="430"
+              loading="lazy"
+              decoding="async"
               class="w-full"
             />
           </div>
@@ -1182,8 +1244,12 @@
           class="scroll-reveal relative rounded-2xl overflow-hidden border border-surface-800 shadow-2xl shadow-brand-900/10"
         >
           <img
-            src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/mock-demo.png"
+            src="/img/mock-demo.webp"
             alt="示例文档演示"
+            width="1164"
+            height="1031"
+            loading="lazy"
+            decoding="async"
             class="w-full"
           />
         </div>
@@ -1212,8 +1278,11 @@
       <div class="max-w-4xl mx-auto px-6 text-center">
         <div class="scroll-reveal">
           <img
-            src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/ticon-light.svg"
+            src="/img/ticon-light.svg"
             alt="Quarkdown 图标"
+            width="96"
+            height="96"
+            loading="lazy"
             class="w-24 h-24 mx-auto mb-10 animate-float"
           />
         </div>
@@ -1279,6 +1348,8 @@
       </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="border-t border-surface-800 py-12">
       <div class="max-w-7xl mx-auto px-6">
@@ -1286,8 +1357,11 @@
           <div>
             <div class="flex items-center gap-2 mb-4">
               <img
-                src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/ticon-light.svg"
+                src="/img/ticon-light.svg"
                 alt="Quarkdown"
+                width="24"
+                height="24"
+                loading="lazy"
                 class="w-6 h-6"
               />
               <span class="font-display font-bold text-sm">Quarkdown</span>
@@ -1426,5 +1500,18 @@
       </div>
     </footer>
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Quarkdown",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "description": "基于 Markdown 的现代排版系统，一份源文件可编译为书籍、论文、文档、幻灯片或 PDF。",
+        "url": "https://quarkdown.ndjp.net/",
+        "sameAs": ["https://github.com/iamgio/quarkdown"],
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </body>
 </html>
