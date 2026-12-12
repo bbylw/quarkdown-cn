@@ -1,0 +1,21 @@
+{
+  "name": "quarkdown-cn",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "fmt": "vp fmt",
+    "lint": "vp lint"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.10.0"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

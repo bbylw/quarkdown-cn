@@ -4,75 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quarkdown — 拥有超能力的 Markdown</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                50: "#edfcf5",
-                100: "#d4f7e6",
-                200: "#aceed1",
-                300: "#76dfb6",
-                400: "#3ec896",
-                500: "#1aad7d",
-                600: "#0e8c65",
-                700: "#0b7053",
-                800: "#0b5943",
-                900: "#0a4938",
-                950: "#042920",
-              },
-              surface: {
-                50: "#f8faf9",
-                100: "#f0f3f2",
-                200: "#e2e7e5",
-                300: "#cdd5d2",
-                700: "#3a4240",
-                800: "#252b2a",
-                900: "#171c1b",
-                950: "#0c0f0e",
-              },
-              cyan: {
-                450: "#22b8cf",
-              },
-            },
-            fontFamily: {
-              display: ['"Space Grotesk"', "sans-serif"],
-              body: ['"Noto Sans SC"', '"Space Grotesk"', "sans-serif"],
-              mono: ['"JetBrains Mono"', "monospace"],
-            },
-            animation: {
-              float: "float 6s ease-in-out infinite",
-              "float-delayed": "float 6s ease-in-out 2s infinite",
-              "pulse-slow": "pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite",
-              "slide-up": "slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-              "fade-in": "fadeIn 0.8s ease forwards",
-              shimmer: "shimmer 2.5s linear infinite",
-            },
-            keyframes: {
-              float: {
-                "0%, 100%": { transform: "translateY(0)" },
-                "50%": { transform: "translateY(-12px)" },
-              },
-              slideUp: {
-                "0%": { opacity: "0", transform: "translateY(30px)" },
-                "100%": { opacity: "1", transform: "translateY(0)" },
-              },
-              fadeIn: {
-                "0%": { opacity: "0" },
-                "100%": { opacity: "1" },
-              },
-              shimmer: {
-                "0%": { backgroundPosition: "-200% 0" },
-                "100%": { backgroundPosition: "200% 0" },
-              },
-            },
-          },
-        },
-      };
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -80,213 +11,7 @@
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --bg: #0c0f0e;
-        --fg: #e2e7e5;
-        --muted: #6b7a76;
-        --accent: #1aad7d;
-        --accent-glow: rgba(26, 173, 125, 0.15);
-        --card: #171c1b;
-        --border: #252b2a;
-      }
-
-      body {
-        background: var(--bg);
-        color: var(--fg);
-      }
-
-      .gradient-mesh {
-        background:
-          radial-gradient(
-            ellipse 60% 50% at 20% 30%,
-            rgba(26, 173, 125, 0.08) 0%,
-            transparent 70%
-          ),
-          radial-gradient(
-            ellipse 50% 60% at 80% 60%,
-            rgba(34, 184, 207, 0.06) 0%,
-            transparent 70%
-          ),
-          radial-gradient(
-            ellipse 40% 40% at 50% 90%,
-            rgba(26, 173, 125, 0.04) 0%,
-            transparent 70%
-          );
-      }
-
-      .noise-overlay::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        opacity: 0.03;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-        pointer-events: none;
-      }
-
-      .glass {
-        background: rgba(23, 28, 27, 0.7);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.06);
-      }
-
-      .glass-light {
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .code-block {
-        background: linear-gradient(
-          135deg,
-          rgba(26, 173, 125, 0.06),
-          rgba(34, 184, 207, 0.04)
-        );
-        border: 1px solid rgba(26, 173, 125, 0.15);
-      }
-
-      .accent-border {
-        border-image: linear-gradient(135deg, var(--accent), #22b8cf) 1;
-      }
-
-      .text-gradient {
-        background: linear-gradient(135deg, #1aad7d, #22b8cf);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      .shimmer-text {
-        background: linear-gradient(
-          90deg,
-          #1aad7d 0%,
-          #22b8cf 25%,
-          #1aad7d 50%,
-          #22b8cf 75%,
-          #1aad7d 100%
-        );
-        background-size: 200% auto;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: shimmer 3s linear infinite;
-      }
-
-      .feature-card {
-        transition:
-          transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-          box-shadow 0.3s ease;
-      }
-      .feature-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 32px rgba(26, 173, 125, 0.1);
-      }
-
-      .nav-link {
-        position: relative;
-      }
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: linear-gradient(90deg, #1aad7d, #22b8cf);
-        transition: width 0.3s ease;
-      }
-      .nav-link:hover::after {
-        width: 100%;
-      }
-
-      .scroll-reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .scroll-reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .orbit-ring {
-        animation: orbit-spin 20s linear infinite;
-      }
-      @keyframes orbit-spin {
-        from {
-          transform: rotate(0deg);
-        }
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      .orbit-ring-reverse {
-        animation: orbit-spin 30s linear infinite reverse;
-      }
-
-      ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: var(--bg);
-      }
-      ::-webkit-scrollbar-thumb {
-        background: var(--border);
-        border-radius: 3px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--muted);
-      }
-
-      .comparison-table td,
-      .comparison-table th {
-        border-bottom: 1px solid var(--border);
-      }
-
-      .tag {
-        background: rgba(26, 173, 125, 0.1);
-        border: 1px solid rgba(26, 173, 125, 0.2);
-        color: #3ec896;
-      }
-
-      .install-card {
-        transition:
-          border-color 0.3s ease,
-          background 0.3s ease;
-      }
-      .install-card:hover {
-        border-color: rgba(26, 173, 125, 0.3);
-        background: rgba(26, 173, 125, 0.03);
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, #0e8c65, #1aad7d);
-        transition:
-          transform 0.2s ease,
-          box-shadow 0.2s ease;
-      }
-      .btn-primary:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 4px 20px rgba(26, 173, 125, 0.3);
-      }
-      .btn-primary:active {
-        transform: scale(0.98);
-      }
-
-      .btn-outline {
-        border: 1px solid rgba(26, 173, 125, 0.3);
-        transition:
-          background 0.2s ease,
-          border-color 0.2s ease;
-      }
-      .btn-outline:hover {
-        background: rgba(26, 173, 125, 0.08);
-        border-color: rgba(26, 173, 125, 0.5);
-      }
-    </style>
+    <script type="module" src="/src/main.ts"></script>
   </head>
 
   <body class="font-body antialiased overflow-x-hidden">
@@ -749,7 +474,8 @@
             </div>
             <h3 class="font-display text-lg font-semibold mb-3">快速编译</h3>
             <p class="text-sm text-surface-300 leading-relaxed">
-              极快的编译速度，结合实时预览，让创作流畅无阻。
+              极快的编译速度，结合实时预览，让创作流畅无阻。官方 Wiki（100+
+              篇子文档）约 2 秒编译完成。
             </p>
           </div>
 
@@ -806,10 +532,83 @@
               </svg>
             </div>
             <h3 class="font-display text-lg font-semibold mb-3">
-              VS Code 扩展
+              编辑器扩展
             </h3>
             <p class="text-sm text-surface-300 leading-relaxed">
-              强大的 VS Code 扩展，提供语法高亮、自动补全和实时预览支持。
+              <a
+                href="https://quarkdown.com/vs-code"
+                target="_blank"
+                class="text-brand-400 hover:underline"
+                >VS Code</a
+              >
+              扩展提供语法高亮、自动补全和实时预览；
+              <a
+                href="https://plugins.jetbrains.com/plugin/33459-quarkdown"
+                target="_blank"
+                class="text-brand-400 hover:underline"
+                >IntelliJ IDEA</a
+              >
+              插件由社区维护。
+            </p>
+          </div>
+
+          <!-- Feature 7 -->
+          <div class="scroll-reveal feature-card glass-light rounded-2xl p-8">
+            <div
+              class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-5"
+            >
+              <svg
+                class="w-6 h-6 text-emerald-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold mb-3">
+              智能体友好
+            </h3>
+            <p class="text-sm text-surface-300 leading-relaxed">
+              内置技能，让编码智能体写出地道的 Quarkdown。
+              <a
+                href="https://quarkdown.com/blog/agent-skill/"
+                target="_blank"
+                class="text-brand-400 hover:underline"
+                >查看评测</a
+              >
+            </p>
+          </div>
+
+          <!-- Feature 8 -->
+          <div class="scroll-reveal feature-card glass-light rounded-2xl p-8">
+            <div
+              class="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center mb-5"
+            >
+              <svg
+                class="w-6 h-6 text-sky-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+            </div>
+            <h3 class="font-display text-lg font-semibold mb-3">
+              默认安全
+            </h3>
+            <p class="text-sm text-surface-300 leading-relaxed">
+              严格的权限系统限制对系统资源的访问。
             </p>
           </div>
         </div>
@@ -941,12 +740,29 @@
             </h3>
             <p class="text-sm text-surface-300 leading-relaxed">
               HTML 支持的所有文档类型和功能在导出为 PDF 时同样受支持。
+              导出需要 Chromium 系浏览器，安装脚本会自动准备。
             </p>
             <div class="mt-4 flex items-center gap-2">
               <code class="text-xs font-mono text-brand-400"
                 >quarkdown c file.qd --pdf</code
               >
             </div>
+          </div>
+
+          <!-- Markdown -->
+          <div class="scroll-reveal glass-light rounded-2xl p-8">
+            <h3
+              class="font-display text-xl font-semibold mb-4 flex items-center gap-3"
+            >
+              <span
+                class="w-8 h-8 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-400 text-sm font-bold"
+                >M</span
+              >
+              Markdown 导出
+            </h3>
+            <p class="text-sm text-surface-300 leading-relaxed">
+              支持导出为 GFM（GitHub Flavored Markdown）。
+            </p>
           </div>
 
           <!-- Plain Text -->
@@ -1088,7 +904,7 @@
                 <td
                   class="py-3 px-4 text-center font-mono text-xs text-brand-400"
                 >
-                  HTML, PDF, TXT
+                  HTML, PDF, MD, TXT
                 </td>
                 <td
                   class="py-3 px-4 text-center font-mono text-xs text-surface-300"
@@ -1260,9 +1076,7 @@
               </div>
               <pre
                 class="font-mono text-xs leading-relaxed text-brand-300 bg-surface-950/50 rounded-lg p-4 overflow-x-auto"
-              ><code>scoop bucket add java
-scoop bucket add quarkdown https://github.com/quarkdown-labs/scoop-quarkdown
-scoop install quarkdown</code></pre>
+              ><code>scoop bucket add quarkdown https://github.com/quarkdown-labs/scoop-quarkdown; scoop install quarkdown</code></pre>
             </div>
           </div>
         </div>
@@ -1561,6 +1375,14 @@ scoop install quarkdown</code></pre>
               </li>
               <li>
                 <a
+                  href="https://plugins.jetbrains.com/plugin/33459-quarkdown"
+                  target="_blank"
+                  class="hover:text-brand-400 transition-colors"
+                  >IntelliJ IDEA 插件</a
+                >
+              </li>
+              <li>
+                <a
                   href="https://github.com/quarkdown-labs/setup-quarkdown"
                   target="_blank"
                   class="hover:text-brand-400 transition-colors"
@@ -1604,60 +1426,5 @@ scoop install quarkdown</code></pre>
       </div>
     </footer>
 
-    <script>
-      // Mobile menu toggle
-      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      mobileMenuBtn.addEventListener("click", () => {
-        mobileMenu.classList.toggle("hidden");
-      });
-
-      // Close mobile menu on link click
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          mobileMenu.classList.add("hidden");
-        });
-      });
-
-      // Scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        },
-        {
-          threshold: 0.1,
-          rootMargin: "0px 0px -50px 0px",
-        },
-      );
-
-      document.querySelectorAll(".scroll-reveal").forEach((el) => {
-        observer.observe(el);
-      });
-
-      // Navbar background on scroll
-      const navbar = document.getElementById("navbar");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 50) {
-          navbar.style.borderBottom = "1px solid rgba(255,255,255,0.05)";
-        } else {
-          navbar.style.borderBottom = "none";
-        }
-      });
-
-      // Smooth scroll for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
-      });
-    </script>
   </body>
 </html>

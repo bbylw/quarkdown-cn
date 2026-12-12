@@ -33,6 +33,7 @@
 - [目录](#目录)
 - [关于](#关于)
   - [如你所期望般简单...](#如你所期望般简单)
+- [编辑器扩展](#编辑器扩展)
 - [输出目标](#输出目标)
 - [对比](#对比)
 - [快速上手](#快速上手)
@@ -142,6 +143,27 @@ Quarkdown 是一个基于 Markdown 的现代排版系统，专为**多用途**�
   <img src="https://raw.githubusercontent.com/iamgio/quarkdown/project-files/images/code-chart.png" alt="图表代码演示">
 </p>
 
+简而言之，Quarkdown 是……
+
+- **熟悉的**：基于广为人知的 Markdown 语法，学习曲线平缓
+- **优雅的**：输出品质可与业界领先工具媲美
+- **智能体友好**：内置技能，让编码智能体流畅地写出地道代码（[查看评测](https://quarkdown.com/blog/agent-skill/)）
+- **可定制的**：完全控制文档布局、外观和属性
+- **默认安全**：严格的权限系统限制对系统资源的访问
+- **多用途**：一份源文件可编译为多种目标
+- **响应式**：低延迟的实时预览，快速迭代。官方 Wiki（100+ 子文档）约 2 秒编译完成
+- **可复用**：重复内容可以变成一行函数调用
+- **易部署**：3 分钟内即可搭好 CD 工作流（[示例](https://github.com/iamgio/iamgio.github.io/blob/main/.github/workflows/build.yml)）
+
+&nbsp;
+
+# 编辑器扩展
+
+- [VS Code](https://quarkdown.com/vs-code)
+- [IntelliJ IDEA](https://plugins.jetbrains.com/plugin/33459-quarkdown)（由 [@CarmJos](https://github.com/CarmJos) 非官方维护）
+
+&nbsp;
+
 # 输出目标
 
 - **HTML**
@@ -159,6 +181,9 @@ Quarkdown 是一个基于 Markdown 的现代排版系统，专为**多用途**�
 
 - **PDF**
   - [X] HTML 支持的所有文档类型和功能在导出为 PDF 时同样受支持。
+
+- **Markdown**
+  - [X] 支持 GFM 导出。
 
 - **纯文本**
 
@@ -180,7 +205,7 @@ Quarkdown 是一个基于 Markdown 的现代排版系统，专为**多用途**�
 | 静态站点导出    | :white_check_mark: |        :x:         |    实验性    | :white_check_mark: | :white_check_mark: |
 | 文档/Wiki 导出      | :white_check_mark: |        :x:         |        :x:         | :white_check_mark: | :white_check_mark: |
 | 学习曲线        |   :green_circle:   |    :red_circle:    |  :orange_circle:   |   :green_circle:   |   :green_circle:   |
-| 输出目标               |   HTML, PDF, TXT   |  PDF, PostScript   |     HTML, PDF      |  HTML, PDF, ePub   |        HTML        |
+| 输出目标               | HTML, PDF, MD, TXT |  PDF, PostScript   |     HTML, PDF      |  HTML, PDF, ePub   |        HTML        |
 
 [^control]: 通过语言本身自定义文档及其输出产物属性的能力。
 
@@ -267,7 +292,7 @@ curl -fsSL https://raw.githubusercontent.com/quarkdown-labs/get-quarkdown/refs/h
 ```
 
 Root 权限允许脚本将 Quarkdown 安装到 `/opt/quarkdown`，并将其包装脚本安装到 `/usr/local/bin/quarkdown`。
-如果缺少 Java 17、Node.js 和 npm，将使用系统包管理器自动安装。
+PDF 导出所需的浏览器会自动安装。
 
 如需更多安装选项，请查看 [get-quarkdown](https://github.com/quarkdown-labs/get-quarkdown)。
 
@@ -286,9 +311,7 @@ irm https://raw.githubusercontent.com/quarkdown-labs/get-quarkdown/refs/heads/ma
 ### Scoop (Windows)
 
 ```shell
-scoop bucket add java
-scoop bucket add quarkdown https://github.com/quarkdown-labs/scoop-quarkdown
-scoop install quarkdown
+scoop bucket add quarkdown https://github.com/quarkdown-labs/scoop-quarkdown; scoop install quarkdown
 ```
 
 ### GitHub Actions
@@ -306,8 +329,7 @@ scoop install quarkdown
 可选：将 `<install_dir>/bin` 添加到你的 `PATH` 环境变量中，以便更方便地访问 Quarkdown。
 
 依赖要求：
-- Java 17 或更高版本
-- （仅 PDF 导出需要）Node.js、npm、Puppeteer。详见 [*PDF 导出*](https://quarkdown.com/wiki/pdf-export)。
+- （仅 PDF 导出需要）Chromium 系浏览器，如 `chrome-headless-shell`。详见 [*PDF 导出*](https://quarkdown.com/wiki/pdf-export)。
 
 </details>
 
@@ -323,8 +345,6 @@ scoop install quarkdown
 
 **`quarkdown create [directory]`** 将启动基于提示的项目向导，让你比以往更快地
 搭建新的 Quarkdown 项目，所有[元数据](https://quarkdown.com/wiki/document-metadata)和初始内容均已就绪。
-
-有关项目创建器的更多信息，请查看其 [Wiki 页面](https://quarkdown.com/wiki/cli-project-creator)。
 
 或者，你也可以手动创建 `.qd` 源文件并从那里开始。
 
@@ -393,6 +413,7 @@ scoop install quarkdown
 
 <p align="center">
   <a href="https://github.com/vitto4"><img src="https://avatars.githubusercontent.com/u/128498605?v=4" alt="vitto4" width="60"></a>
+  <a href="https://github.com/aaditkamat"><img src="https://avatars.githubusercontent.com/u/30969577?v=4" alt="aaditkamat" width="60"></a>
 </p>
 
 <p align="center">
@@ -431,3 +452,20 @@ CLI（`quarkdown-cli`）和语言服务器（`quarkdown-lsp`）模块及二进�
 
 ---
 *README.md 汉化自 https://github.com/iamgio/quarkdown*
+
+&nbsp;
+
+## 本仓库开发
+
+本仓库是 Quarkdown README 的中文版，外加一个单页介绍站点（`index.html`）。
+站点用 Vite+ 与 pnpm 构建，样式用 Tailwind CSS v4。
+
+要求 Node.js `^22.18.0 || ^24.11.0 || >=26.0.0` 与 pnpm 12。
+
+```shell
+pnpm install
+pnpm dev     # 开发服务器 http://localhost:3000
+pnpm build   # 构建到 dist/
+```
+
+`pnpm exec vp check` 可一次运行格式化、lint 与类型检查。
