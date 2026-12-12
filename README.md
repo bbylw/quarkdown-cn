@@ -452,20 +452,3 @@ CLI（`quarkdown-cli`）和语言服务器（`quarkdown-lsp`）模块及二进�
 
 ---
 *README.md 汉化自 https://github.com/iamgio/quarkdown*
-
-&nbsp;
-
-## 本仓库开发
-
-本仓库是 Quarkdown README 的中文版，外加一个单页介绍站点（`index.html`）。
-站点用 Vite+ 与 pnpm 构建，样式用 Tailwind CSS v4。
-
-要求 Node.js `^22.18.0 || ^24.11.0 || >=26.0.0` 与 pnpm 12。
-
-```shell
-pnpm install
-pnpm dev     # 开发服务器 http://localhost:3000
-pnpm build   # 构建到 dist/
-```
-
-`pnpm exec vp check` 可一次运行格式化、lint 与类型检查。
